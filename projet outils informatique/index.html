@@ -1,0 +1,412 @@
+<!DOCTYPE html> 
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>LetsGerit - Club de Footing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #5a5a5a;
+            text-align: center;
+            background-color: #ffe4e1;
+            background-image: url('A_website_homepage_of_LetsGerit,_running_club_in_F.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        header, footer {
+            background-color: rgba(255, 105, 180, 0.8); 
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-weight: bolder;
+            color: #d147a3;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        p, label, input, select, button {
+            font-weight: normal;
+        }
+
+        .cta-btn, form button {
+            background-color: #ff1493;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .cta-btn:hover, form button:hover {
+            background-color: #c71585;
+        }
+
+        section {
+            margin-bottom: 100px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8); 
+            border-radius: 10px;
+        }
+
+        .cta-btn {
+            margin-top: 20px;
+        }
+
+        .section-right {
+            text-align: right;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .stars span {
+            font-size: 30px;
+            cursor: pointer;
+            color: #d3d3d3;
+        }
+
+        .stars .active {
+            color: #ff1493;
+        }
+
+        .thank-you {
+            margin-top: 20px;
+            color: green;
+            font-size: 1.5em;
+        }
+    </style>
+	<script>
+    let currentPhoto = 1;
+    const totalPhotos = 5; // ← Mets ici le nombre réel de tes photos
+
+    function showPhoto() {
+        const img = document.getElementById('slider-image');
+        img.src = `photos/accueil/photo${currentPhoto}.jpg`;
+    }
+
+    function nextPhoto() {
+        currentPhoto++;
+        if (currentPhoto > totalPhotos) {
+            currentPhoto = 1;
+        }
+        showPhoto();
+    }
+
+    function prevPhoto() {
+        currentPhoto--;
+        if (currentPhoto < 1) {
+            currentPhoto = totalPhotos;
+        }
+        showPhoto();
+    }
+
+    // Déroulement automatique toutes les 3 secondes
+    setInterval(nextPhoto, 900);
+
+
+
+
+        function showMessage(message) {
+            alert(message);
+        }
+
+        function validateForm() {
+            let nom = document.getElementById("nom").value;
+            let age = document.getElementById("age").value;
+            let email = document.getElementById("email").value;
+            let reseau = document.getElementById("reseau").value;
+            let sexe = document.getElementById("sexe").value;
+
+            if (nom === "" || age === "" || email === "" || reseau === "" || sexe === "") {
+                showMessage("Erreur : Vous n'avez pas fourni toutes les informations nécessaires.");
+            } else {
+                showMessage("Votre inscription est prise en compte, nous vous contacterons prochainement. À bientôt bg!");
+            }
+        }
+
+        let selectedRating = 0;
+
+        function selectStar(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.stars span');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function submitRating() {
+            if (selectedRating > 0) {
+                if (selectedRating === 5) {
+                    document.getElementById('thank-you-message').textContent = 'Merci pour votre confiance !';
+                } else {
+                    document.getElementById('thank-you-message').textContent = 'Merci pour votre avis !';
+                }
+            } else {
+                alert('Veuillez sélectionner une note avant de soumettre.');
+            }
+        }
+
+        const villes = [
+            "Ariana", "Beja", "BenArous", "Bizerte", "Gabes", "Gafsa", "Jendouba", "Kairouan", "Kasserine",
+            "Kebili", "LeKef", "Mahdia", "Manouba", "Medenine", "Monastir", "Nabeul", "Sfax", "SidiBouzid", "Siliana", "Sousse"
+        ];
+
+        function initClassement() {
+            if (!localStorage.getItem('classement')) {
+                const data = {};
+                villes.forEach(v => data[v] = Math.floor(Math.random() * 10));
+                localStorage.setItem('classement', JSON.stringify(data));
+            }
+        }
+
+        function entrerVille() {
+            const selectedVille = document.getElementById('ville').value;
+            let data = JSON.parse(localStorage.getItem('classement')) || {};
+
+            if (!data[selectedVille]) {
+                data[selectedVille] = 1;
+            } else {
+                data[selectedVille] += 1;
+            }
+
+            localStorage.setItem('classement', JSON.stringify(data));
+            showMessage('Ville enregistrée');
+            window.open('classement.html');
+        }
+
+        function voirClassement() {
+            window.open('classement.html');
+        }
+
+        window.onload = initClassement;
+    </script>
+</head>
+<body>
+
+<header>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="logo.png" alt="Logo LetsGerit" style="height: 120px; width: auto; border-radius: 20px;">
+        <h1>LetsGerit</h1>
+    </div>
+    <p>Courir ensemble, c'est vivre ensemble</p>
+
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#evenements">Événements</a></li>
+            <li><a href="#compte">Mon Compte</a></li>
+            <li><a href="pourquoi.html" target="_blank">Pourquoi nous rejoindre ?</a></li>
+            <li><a href="temoignages.html" target="_blank">Témoignages</a></li>
+
+        </ul>
+    </nav>
+</header>
+
+<section style="display: flex; flex-direction: column; align-items: center; padding: 1rem 0;">
+  <p class="highlight" style="font-weight: bold; font-size: 1.2rem; color: #ff69b4; text-align: center;">
+    Rejoindre ce club, c'est rejoindre une communauté dynamique, bienveillante et toujours motivée !
+  </p>
+  
+  <!-- Section vidéo -->
+  <div class="video-section">
+    <h2>Une courte vidéo qui présente notre club:</h2>
+    <video class="centered-video" width="80%" controls autoplay muted loop>
+      <source src="C:\Users\21626\Desktop\projet 30 avril\video\video1.mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la vidéo HTML5.
+    </video>
+  </div>
+</section>
+
+<style>
+  .video-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 0;
+    text-align: center;
+  }
+
+  .centered-video {
+    max-width: 800px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+
+<section id="accueil">
+    <h2>Bienvenue sur LetsGerit!</h2>
+    <p>Rejoignez notre communauté pour des sessions de footing en groupe.</p>
+</section>
+
+<section id="slider" style="margin: 50px 0;">
+    <h2>Nos meilleurs moments</h2>
+    <div id="slider-container" style="position: relative; width: 80%; margin: auto; overflow: hidden; border-radius: 10px;">
+        <img id="slider-image" src="photos/accueil/photo1.jpg" 
+             style="width: 100%; height: auto; max-height: 500px; object-fit: cover; border-radius: 10px;" 
+             alt="Photo LetsGerit">
+        <button onclick="prevPhoto()" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: #ff1493; color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer;">&#10094;</button>
+        <button onclick="nextPhoto()" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: #ff1493; color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer;">&#10095;</button>
+    </div>
+</section>
+
+
+<section id="evenements">
+    <h2>Événements à venir</h2>
+    <p>Choisissez une ville pour voir les événements à venir près de chez vous.</p>
+
+    <form>
+        <label for="ville">Choisir une ville :</label>
+        <select id="ville" name="ville">
+            <option value="Ariana">Ariana</option>
+            <option value="Beja">Béja</option>
+            <option value="BenArous">Ben Arous</option>
+            <option value="Bizerte">Bizerte</option>
+            <option value="Gabes">Gabès</option>
+            <option value="Gafsa">Gafsa</option>
+            <option value="Jendouba">Jendouba</option>
+            <option value="Kairouan">Kairouan</option>
+            <option value="Kasserine">Kasserine</option>
+            <option value="Kebili">Kebili</option>
+            <option value="LeKef">Le Kef</option>
+            <option value="Mahdia">Mahdia</option>
+            <option value="Manouba">Manouba</option>
+            <option value="Medenine">Medenine</option>
+            <option value="Monastir">Monastir</option>
+            <option value="Nabeul">Nabeul</option>
+            <option value="Sfax">Sfax</option>
+            <option value="SidiBouzid">Sidi Bouzid</option>
+            <option value="Siliana">Siliana</option>
+            <option value="Sousse">Sousse</option>
+        </select><br><br>
+        <button type="button" onclick="entrerVille()">Entrer</button>
+        <button type="button" onclick="voirClassement()">Voir le classement</button>
+    </form>
+</section>
+
+<section id="compte">
+    <h2>Mon Compte</h2>
+    <p>Inscris-toi pour participer aux événements.</p>
+
+    <form>
+        <label for="nom">Nom * :</label><br>
+        <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required><br><br>
+
+        <label for="age">Âge * :</label><br>
+        <input type="number" id="age" name="age" placeholder="Votre âge" required><br><br>
+
+        <label for="email">Email * :</label><br>
+        <input type="email" id="email" name="email" placeholder="Entrez votre email" required><br><br>
+
+        <label for="reseau">Compte Facebook ou Instagram * :</label><br>
+        <input type="text" id="reseau" name="reseau" placeholder="Lien de votre profil" required><br><br>
+
+        <label for="sexe">Sexe * :</label><br>
+        <select id="sexe" name="sexe">
+            <option value="homme">Homme</option>
+            <option value="femme">Femme</option>
+        </select><br><br>
+
+        <label for="statut">Statut social :</label><br>
+        <select id="statut" name="statut">
+            <option value="celibataire">Célibataire</option>
+            <option value="couple">En couple</option>
+            <option value="marie">Marié(e)</option>
+            <option value="autre">Autre</option>
+        </select><br><br>
+        <button type="button" onclick="validateForm()">S'inscrire</button>
+    </form>
+
+    <p style="margin-top: 20px;">
+        Déjà inscrit ? <a href="connexion.html" style="color: #ff1493; font-weight: bold;">Connecte-toi ici</a>.
+    </p>
+</section>
+
+<section id="avis">
+    <h2>Avis</h2>
+    <p>Votre avis nous intéresse !</p>
+    <button class="cta-btn" onclick="window.open('avis.html')">Dites quelque chose</button>
+</section>
+
+<section id="Notez">
+<p style="margin-top: 20px;">
+<h3>Vous n'avez rien à dire ou bien quelqu'un a le meme avis que le votre? C'est pas grave, notez le club sans effort.</h3>
+    <button class="cta-btn" onclick="document.getElementById('rating-section').style.display = 'block'">Notez ce club</button>
+</p>
+
+<div id="rating-section" style="display:none;">
+        <div class="stars">
+            <span onclick="selectStar(1)">&#9733;</span>
+            <span onclick="selectStar(2)">&#9733;</span>
+            <span onclick="selectStar(3)">&#9733;</span>
+            <span onclick="selectStar(4)">&#9733;</span>
+            <span onclick="selectStar(5)">&#9733;</span>
+        </div>
+        <button class="cta-btn" onclick="submitRating()">Soumettre ma note</button>
+        <div id="thank-you-message" class="thank-you"></div>
+    </div>
+</section>
+
+
+<section class="contact-block">
+    <h3>Vous avez quelque chose à nous dire ?</h3>
+    <p>Si vous avez des questions ou souhaitez nous faire part de vos suggestions, n'hésitez pas à nous contacter :</p>
+    <p><strong>Email :</strong> letsgerit.pro@gmail.com</p>
+
+    <form action="mailto:letsgerit.pro@gmail.com" method="post" enctype="text/plain">
+        <label for="contact-name">Votre Nom :</label><br>
+        <input type="text" id="contact-name" name="name" placeholder="Entrez votre nom" required><br><br>
+
+        <label for="contact-email">Votre Email :</label><br>
+        <input type="email" id="contact-email" name="email" placeholder="Entrez votre email" required><br><br>
+
+        <label for="contact-message">Votre Message :</label><br>
+        <textarea id="contact-message" name="message" placeholder="Écrivez votre message ici..." rows="5" required></textarea><br><br>
+
+        <button type="submit">Envoyer le message</button>
+    </form>
+</section>
+
+
+<footer>
+    <p>&copy; 2025 LetsGerit - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+

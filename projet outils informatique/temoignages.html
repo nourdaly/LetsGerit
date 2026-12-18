@@ -1,0 +1,138 @@
+  <!-- Section témoignages -->
+  <div class="testimonials-section">
+    
+    <!-- Message d'information sur les vidéos en préparation -->
+    <p class="info-message">
+      NOTEZ BIEN: Le club est encore tout récent, et nous travaillons activement à la création de vidéos de témoignages pour vous partager encore plus d’histoires inspirantes. Restez connectés, cela arrive très bientôt ! :)
+    </p>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Témoignages</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 min-h-screen p-6">
+
+  <div class="max-w-5xl mx-auto">
+    <!-- Titre principal -->
+    <h1 class="text-4xl font-bold text-pink-500 mb-8 text-center">Ils racontent leurs aventures avec LetsGerit</h1>
+
+    <!-- Conteneur des témoignages existants -->
+    <div id="testimonialsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10"></div>
+
+    <!-- Petit lien discret pour ajouter un témoignage -->
+    <div class="text-center">
+      <button id="openFormBtn" class="text-pink-400 underline hover:text-pink-600 font-semibold">
+        Tu veux partager ton expérience ? Clique ici
+      </button>
+    </div>
+
+    <!-- Formulaire caché -->
+    <div id="formContainer" class="hidden bg-white p-6 rounded-2xl shadow-lg mt-6">
+      <h2 class="text-2xl font-bold mb-4 text-pink-400">Ton témoignage</h2>
+      <input type="text" id="nameInput" placeholder="Ton prénom" class="border border-pink-200 p-3 rounded-xl w-full mb-3 focus:outline-none focus:ring-2 focus:ring-pink-300">
+      <input type="text" id="cityInput" placeholder="Ville" class="border border-pink-200 p-3 rounded-xl w-full mb-3 focus:outline-none focus:ring-2 focus:ring-pink-300">
+      <textarea id="messageInput" placeholder="Ton témoignage" class="border border-pink-200 p-3 rounded-xl w-full mb-4 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+      <button id="submitBtn" class="p-3 bg-pink-300 text-white rounded-2xl hover:bg-pink-400 w-full font-semibold">
+        Envoyer
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const openFormBtn = document.getElementById('openFormBtn');
+    const formContainer = document.getElementById('formContainer');
+    const submitBtn = document.getElementById('submitBtn');
+    const testimonialsContainer = document.getElementById('testimonialsContainer');
+
+
+    // Faux témoignages
+    const fakeTestimonials = [
+  {
+    name: "Leyla",
+    city: "Sousse",
+    message: "Avant, courir était ma pire ennemie. Rien que l'idée de faire du footing me fatiguait ! Puis j'ai découvert LetsGerit… À force d'aller aux sessions, petit à petit, j'ai commencé à aimer ça. Aujourd'hui, je suis accro à cette sensation de liberté que la course m'apporte.",
+    date: "12/04/2025",
+      },
+  {
+    name: "Maya",
+    city: "Bizerte",
+    message: "Je pratiquais le yoga depuis des années pour m'apaiser, mais je ne trouvais plus ce que je cherchais. Depuis que j'ai rejoint LetsGerit, le footing en groupe m'apaise comme jamais ! C'est devenu mon nouveau rituel bien-être.",
+    date: "18/04/2025",
+      },
+  {
+    name: "sara",
+    city: "Sousse",
+    message: "Je n'étais pas du matin… et pourtant, grâce à LetsGerit, je me lève à 6h pour aller courir avant le travail. Cette habitude a transformé mes journées : je suis plus positive, plus active, et je me sens vraiment fière de moi !",
+    date: "20/04/2025",
+      },
+  {
+    name: "Ines",
+    city: "Tunis",
+    message: "Quand j'ai déménagé à Tunis, je ne connaissais personne. En rejoignant LetsGerit, non seulement j'ai trouvé un super groupe pour courir, mais aussi de vrais amis. Chaque session est un moment de bonheur partagé.",
+    date: "22/04/2025",
+      }
+];
+
+
+    // Fonction pour afficher un témoignage
+    function displayTestimonial(testimonial) {
+      const testimonialDiv = document.createElement('div');
+      testimonialDiv.className = 'p-5 border rounded-2xl shadow-md bg-white hover:shadow-xl transition duration-300';
+
+      testimonialDiv.innerHTML = `
+        <div class="flex items-center space-x-4 mb-3">
+            <div>
+            <h3 class="font-semibold text-pink-500">${testimonial.name} <span class="text-sm text-gray-500">- ${testimonial.city}</span></h3>
+            <p class="text-xs text-gray-400">${testimonial.date}</p>
+          </div>
+        </div>
+        <p class="text-gray-700 leading-relaxed">${testimonial.message}</p>
+      `;
+      testimonialsContainer.prepend(testimonialDiv);
+    }
+
+    // Afficher les témoignages
+    fakeTestimonials.forEach(displayTestimonial);
+
+    openFormBtn.addEventListener('click', () => {
+      formContainer.classList.toggle('hidden');
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const name = document.getElementById('nameInput').value.trim();
+      const city = document.getElementById('cityInput').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+      const date = new Date().toLocaleDateString('fr-FR');
+
+      if(name && city && message) {
+        const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+
+        const newTestimonial = {
+          name: name,
+          city: city,
+          message: message,
+          date: date,
+                  };
+
+        displayTestimonial(newTestimonial);
+
+        document.getElementById('nameInput').value = '';
+        document.getElementById('cityInput').value = '';
+        document.getElementById('messageInput').value = '';
+        formContainer.classList.add('hidden');
+      } else {
+        alert('Merci de remplir tous les champs.');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+

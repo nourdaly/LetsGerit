@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avis des membres - LetsGerit</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #ff69b4;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    h1, h2 {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .avis-section {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .avis-card {
+      background-color: #ffe4ec;
+      border-left: 5px solid #ff69b4;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 0.5rem;
+    }
+
+    form {
+      margin-top: 2rem;
+      background-color: #fff5f9;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #ffe4ec;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Les avis des membres</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="avis.html">Avis</a>
+    </nav>
+  </header>
+
+  <main class="avis-section">
+    <h2>Ce qu'ils pensent de LetsGerit</h2>
+
+    <div id="avis-liste"></div>
+
+    <h2>Ajoutez votre avis</h2>
+    <form id="avis-form">
+      <label for="nom">Votre nom :</label>
+      <input type="text" id="nom" name="nom" required />
+
+      <label for="avis">Votre avis :</label>
+      <textarea id="avis" name="avis" rows="4" required></textarea>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 LetsGerit. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const avisListe = document.getElementById("avis-liste");
+
+    // Fonction pour afficher un avis
+    function afficherAvis(nom, message, date) {
+      const avisCard = document.createElement("div");
+      avisCard.className = "avis-card";
+      avisCard.innerHTML = `
+        <p><strong>${nom} :</strong> “${message}”</p>
+        <p class="date">${date}</p>
+      `;
+      avisListe.appendChild(avisCard);
+    }
+
+    // Charger les avis depuis localStorage
+    function chargerAvis() {
+      const avis = JSON.parse(localStorage.getItem("avisListe")) || [];
+
+      if (avis.length === 0) {
+        // Avis initiaux s’il n’y a rien dans le stockage
+        const avisInitiaux = [
+          { nom: "Sarah", message: "J’ai enfin retrouvé le plaisir de courir, et en groupe c’est encore mieux !", date: "10 mars 2025" },
+          { nom: "Marc", message: "Super ambiance et organisation au top. Je recommande !", date: "14 mars 2025" },
+          { nom: "Julie", message: "Courir après le boulot n’a jamais été aussi motivant. Merci LetsGerit !", date: "1 avril 2025" },
+          { nom: "Karim", message: "Je me suis fait de vrais amis grâce à ce club !", date: "6 avril 2025" },
+          { nom: "Élise", message: "L'énergie du groupe est incroyable. Je ne rate plus une séance !", date: "12 avril 2025" },
+        ];
+        localStorage.setItem("avisListe", JSON.stringify(avisInitiaux));
+        avisInitiaux.forEach(a => afficherAvis(a.nom, a.message, a.date));
+      } else {
+        avis.forEach(a => afficherAvis(a.nom, a.message, a.date));
+      }
+    }
+
+    chargerAvis();
+
+    // Gérer le formulaire
+    document.getElementById("avis-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const message = document.getElementById("avis").value.trim();
+      const date = new Date().toLocaleDateString("fr-FR", {
+        year: "numeric", month: "long", day: "numeric"
+      });
+
+      if (nom && message) {
+        afficherAvis(nom, message, date);
+
+        // Sauvegarde dans localStorage
+        const avis = JSON.parse(localStorage.getItem("avisListe")) || [];
+        avis.push({ nom, message, date });
+        localStorage.setItem("avisListe", JSON.stringify(avis));
+
+        // Réinitialiser le formulaire
+        document.getElementById("avis-form").reset();
+      }
+    });
+  </script>
+</body>
+</html>
